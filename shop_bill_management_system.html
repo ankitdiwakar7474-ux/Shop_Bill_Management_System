@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="Gemini_Generated_Image_xwug4uxwug4uxwug-removebg-preview.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenCart | Shop Bill Management</title>
+<style>
+:root{
+  --green-950:#073b2b;--green-900:#07543b;--green-800:#08734a;--green-700:#0b8b59;
+  --green-600:#16a36a;--green-500:#28b879;--green-200:#b9efd4;--green-100:#e2f8ec;
+  --green-50:#f3fcf6;--ink:#183329;--muted:#71847a;--white:#fff;--line:#dceee3;
+  --shadow:0 12px 35px rgba(8,92,57,.09);--radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--green-50);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.sidebar{background:linear-gradient(165deg,var(--green-950),var(--green-800));color:#fff;padding:27px 17px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:0 10px 30px}
+.brand-mark{width:43px;height:43px;border-radius:14px;background:#d8fbe6;color:var(--green-900);display:grid;place-items:center;font-size:23px;box-shadow:0 5px 15px #002e1e55}
+.brand h2{font-size:19px;margin:0;letter-spacing:.2px}.brand small{display:block;color:#b8e7cb;font-size:11px;margin-top:3px}
+.nav-label{font-size:10px;letter-spacing:1.7px;color:#9bd5b5;padding:0 13px;margin:12px 0}
+.nav{display:grid;gap:7px}
+.nav button{border:0;background:transparent;color:#d7f3e2;text-align:left;padding:13px 14px;border-radius:12px;display:flex;align-items:center;gap:13px;transition:.25s;position:relative}
+.nav button .ico{font-size:19px;width:22px;text-align:center}
+.nav button:hover,.nav button.active{background:#ffffff1c;color:white;transform:translateX(4px)}
+.nav button.active:before{content:"";position:absolute;left:-17px;top:9px;bottom:9px;width:4px;background:#8ff0b5;border-radius:0 5px 5px 0}
+.side-foot{margin-top:auto;padding:15px 12px;color:#b8e7cb;font-size:12px;border-top:1px solid #ffffff24;line-height:1.6}
+.main{min-width:0;padding:28px clamp(18px,3vw,42px) 50px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+.eyebrow{font-size:12px;color:var(--green-700);font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.topbar h1{font-size:clamp(23px,3vw,31px);margin:5px 0 0;letter-spacing:-.8px}
+.date-pill{background:white;border:1px solid var(--line);border-radius:30px;padding:10px 15px;color:var(--muted);font-size:13px;box-shadow:var(--shadow)}
+.view{display:none;animation:fadeUp .45s ease both}.view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softPulse{0%,100%{border-color:#ccebd8}50%{border-color:#42c783}}
+@keyframes floatIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.welcome{background:linear-gradient(115deg,#07543b,#13a36a);color:white;border-radius:24px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden;position:relative;box-shadow:0 18px 38px #08734a26}
+.welcome:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff2b;border-radius:50%;right:8%;top:-145px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08}
+.welcome h2{font-size:clamp(25px,4vw,36px);margin:0 0 9px;letter-spacing:-1px}.welcome p{color:#d9f6e5;margin:0 0 22px;max-width:500px;line-height:1.6}
+.welcome-art{font-size:86px;opacity:.95;z-index:1;filter:drop-shadow(0 10px 10px #003e2c55)}
+.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:700;transition:transform .2s,box-shadow .2s,background .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #07543b22}.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--green-700);color:#fff}.btn-light{background:white;color:var(--green-900)}.btn-soft{background:var(--green-100);color:var(--green-900)}.btn-danger{background:#fff0ed;color:#b33b2c}.btn-small{padding:8px 11px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin:22px 0}
+.stat,.panel,.quick-card{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.stat{padding:20px;display:flex;align-items:center;gap:15px;animation:floatIn .5s both}
+.stat-icon{width:48px;height:48px;border-radius:15px;background:var(--green-100);display:grid;place-items:center;font-size:22px}
+.stat small{color:var(--muted);display:block;margin-bottom:5px}.stat strong{font-size:25px;letter-spacing:-.7px}
+.grid-two{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.panel{padding:22px;margin-bottom:18px;animation:fadeUp .45s ease both}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.panel h3{font-size:17px;margin:0}.panel-sub{font-size:12px;color:var(--muted);margin-top:5px}
+.quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.quick-card{padding:17px;text-align:left;transition:.25s;cursor:pointer}.quick-card:hover{transform:translateY(-4px);border-color:var(--green-500);box-shadow:0 14px 24px #0b8b591c}
+.quick-card span{font-size:24px;display:block;margin-bottom:12px}.quick-card strong{display:block;font-size:14px}.quick-card small{color:var(--muted);display:block;margin-top:5px}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:6px 0 20px}.section-title h2{margin:0;font-size:24px;letter-spacing:-.5px}.section-title p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;margin-bottom:17px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:white;color:var(--muted);padding:9px 14px;border-radius:10px;font-weight:650;font-size:13px;transition:.2s}.tab.active,.tab:hover{background:var(--green-100);color:var(--green-900);border-color:#a9e5c2}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#486256}
+.field input,.field select{width:100%;padding:12px 13px;border:1px solid #d6e9dd;border-radius:10px;background:#fbfefc;outline:none;color:var(--ink);transition:.2s}
+.field input:focus,.field select:focus{border-color:var(--green-600);box-shadow:0 0 0 4px #16a36a18;background:white;transform:translateY(-1px)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px;animation:softPulse 4s ease-in-out infinite}
+table{border-collapse:collapse;width:100%;min-width:570px;background:white}
+thead{background:#effaf3}th{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#557363;text-align:left;padding:13px 14px}
+td{padding:13px 14px;border-top:1px solid #edf5ef;font-size:13px}tbody tr{transition:background .2s}tbody tr:hover{background:#f5fcf7}
+.amount{font-weight:750;color:var(--green-800)}.muted{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:30px 12px;font-size:13px}
+.search{max-width:260px}
+.item-entry{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end}
+.bill-summary{margin-left:auto;width:min(100%,300px);padding-top:14px;display:grid;gap:9px}
+.summary-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.summary-row.total{font-size:18px;color:var(--green-900);font-weight:800;border-top:1px dashed var(--line);padding-top:12px}
+.customer-rank{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:9px;background:var(--green-100);color:var(--green-900);font-weight:800}
+.chart-box{height:235px;position:relative}.chart-box canvas{width:100%;height:100%}
+.bill-preview{max-width:720px;margin:auto;background:white;border:1px solid var(--line);border-radius:16px;padding:28px}
+.bill-brand{display:flex;justify-content:space-between;gap:15px;border-bottom:2px solid var(--green-700);padding-bottom:18px;margin-bottom:18px}
+.bill-brand h2{margin:0;color:var(--green-900)}.bill-brand p{margin:5px 0;color:var(--muted);font-size:12px}
+.bill-total{margin:18px 0 0 auto;max-width:260px;display:grid;gap:8px}
+.toast{position:fixed;right:22px;bottom:22px;background:var(--green-950);color:white;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(15px);pointer-events:none;transition:.3s;z-index:20;font-size:13px}
+.toast.show{opacity:1;transform:translateY(0)}
+.mobile-menu{display:none}
+@media(max-width:900px){.app{grid-template-columns:210px 1fr}.grid-two{grid-template-columns:1fr}.welcome-art{font-size:65px}}
+@media(max-width:680px){.app{display:block}.sidebar{height:auto;position:relative;padding:13px;display:block}.brand{padding:0 5px 12px}.brand-mark{width:37px;height:37px}.nav-label,.side-foot{display:none}.nav{display:flex;overflow-x:auto;padding-bottom:3px}.nav button{white-space:nowrap;padding:10px 12px;font-size:12px}.nav button.active:before{display:none}.nav button:hover,.nav button.active{transform:none}.main{padding:20px 14px 35px}.topbar{margin-bottom:20px}.date-pill{display:none}.welcome{padding:24px}.welcome-art{display:none}.stats{grid-template-columns:1fr;gap:10px}.stat{padding:14px}.quick-actions{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.item-entry{grid-template-columns:1fr 1fr}.item-entry .field:first-child{grid-column:1/-1}.section-title{align-items:start;flex-direction:column}.search{max-width:none;width:100%}}
+@media print{body{background:white}.sidebar,.topbar,.section-title,.print-controls,.toast{display:none!important}.app{display:block}.main{padding:0}.view{display:none!important}#print{display:block!important}.bill-preview{border:0;box-shadow:none;padding:0;max-width:none}.table-wrap{border:0;animation:none}th,td{border:1px solid #ddd}.bill-brand{border-color:#333}.amount{color:#111}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">🛍️</div><div><h2>GreenCart</h2><small>SHOP BILL MANAGER</small></div></div>
+  <div class="nav-label">MAIN MENU</div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-view="home"><span class="ico">⌂</span>Home</button>
+    <button data-view="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-view="customers"><span class="ico">♙</span>Customers</button>
+    <button data-view="addbill"><span class="ico">▤</span>Add Bill</button>
+    <button data-view="print"><span class="ico">⎙</span>Print Bill</button>
+  </nav>
+  <div class="side-foot">🌱 Simple billing. Smarter business.<br>Data is saved in this browser.</div>
+</aside>
+<main class="main">
+  <header class="topbar"><div><div class="eyebrow">SHOP MANAGEMENT</div><h1 id="pageTitle">Welcome back 👋</h1></div><div class="date-pill" id="todayDate"></div></header>
+
+  <section class="view active" id="home">
+    <div class="welcome"><div><h2>Manage your shop with ease.</h2><p>Keep customer records, create bills, track daily sales and print professional customer invoices — all in one place.</p><button class="btn btn-light" onclick="showView('customers');setCustomerTab('add')">＋ Get Started · Add Customer</button></div><div class="welcome-art">🧾</div></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-icon">👥</div><div><small>Total Customers</small><strong id="homeCustomers">0</strong></div></div>
+      <div class="stat"><div class="stat-icon">🧾</div><div><small>Total Bills</small><strong id="homeBills">0</strong></div></div>
+      <div class="stat"><div class="stat-icon">💚</div><div><small>Today's Sales</small><strong id="homeSales">₹0.00</strong></div></div>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h3>Quick actions</h3><div class="panel-sub">Jump straight to the work you need to do</div></div></div>
+      <div class="quick-actions">
+        <div class="quick-card" onclick="showView('customers');setCustomerTab('add')"><span>👤</span><strong>Add Customer</strong><small>Create a customer record</small></div>
+        <div class="quick-card" onclick="showView('addbill')"><span>🧾</span><strong>Create New Bill</strong><small>Add items and quantities</small></div>
+        <div class="quick-card" onclick="showView('print')"><span>🖨️</span><strong>Print Invoice</strong><small>Choose a customer bill</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="dashboard">
+    <div class="section-title"><div><h2>Dashboard</h2><p>Your shop's sales and customer overview.</p></div><button class="btn btn-soft" onclick="renderDashboard()">↻ Refresh</button></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-icon">💰</div><div><small>Today's Sales</small><strong id="dashSales">₹0.00</strong></div></div>
+      <div class="stat"><div class="stat-icon">📈</div><div><small>All-time Sales</small><strong id="allSales">₹0.00</strong></div></div>
+      <div class="stat"><div class="stat-icon">🧾</div><div><small>Bills Created</small><strong id="dashBills">0</strong></div></div>
+    </div>
+    <div class="grid-two">
+      <div class="panel"><div class="panel-head"><div><h3>Sales in the last 7 days</h3><div class="panel-sub">Daily bill totals</div></div></div><div class="chart-box"><canvas id="salesChart" aria-label="Sales chart"></canvas></div></div>
+      <div class="panel"><div class="panel-head"><div><h3>Top 5 Customers</h3><div class="panel-sub">Ranked by total purchases</div></div></div><div id="topCustomers"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="customers">
+    <div class="section-title"><div><h2>Customers</h2><p>Add new customers or manage your customer list.</p></div></div>
+    <div class="tabs"><button class="tab active" id="addTab" onclick="setCustomerTab('add')">＋ Add Customer</button><button class="tab" id="listTab" onclick="setCustomerTab('list')">☷ Show All Customers</button></div>
+    <div id="customerAdd" class="panel">
+      <div class="panel-head"><div><h3>Customer details</h3><div class="panel-sub">Enter the customer's basic information.</div></div><span>👤</span></div>
+      <form id="customerForm">
+        <div class="form-grid">
+          <div class="field"><label for="custName">Customer name *</label><input id="custName" required maxlength="70" placeholder="e.g. Rahul Sharma"></div>
+          <div class="field"><label for="custPhone">Mobile number</label><input id="custPhone" inputmode="tel" maxlength="15" placeholder="e.g. 9876543210"></div>
+          <div class="field full"><label for="custAddress">Address</label><input id="custAddress" maxlength="150" placeholder="Customer address (optional)"></div>
+        </div><div class="actions"><button class="btn btn-primary" type="submit">＋ Save Customer</button><button class="btn btn-soft" type="reset">Clear</button></div>
+      </form>
+    </div>
+    <div id="customerList" class="panel" hidden>
+      <div class="panel-head"><div><h3>All customers</h3><div class="panel-sub" id="customerCount">0 records</div></div><input class="field search" id="customerSearch" placeholder="Search customers..." aria-label="Search customers"></div>
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>Customer</th><th>Phone</th><th>Address</th><th>Action</th></tr></thead><tbody id="customerRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="view" id="addbill">
+    <div class="section-title"><div><h2>Create a Bill</h2><p>Select a customer, add products and save the invoice.</p></div></div>
+    <div class="panel">
+      <div class="form-grid">
+        <div class="field"><label for="billCustomer">Select customer *</label><select id="billCustomer" required><option value="">Choose customer</option></select></div>
+        <div class="field"><label for="billDate">Bill date</label><input id="billDate" type="date"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h3>Bill items</h3><div class="panel-sub">Enter each product's price and quantity.</div></div><span>📦</span></div>
+      <div class="item-entry">
+        <div class="field"><label for="itemName">Item name *</label><input id="itemName" placeholder="Product name"></div>
+        <div class="field"><label for="itemPrice">Price (₹) *</label><input id="itemPrice" type="number" min="0.01" step="0.01" placeholder="0.00"></div>
+        <div class="field"><label for="itemQty">Quantity *</label><input id="itemQty" type="number" min="1" step="1" value="1"></div>
+        <button class="btn btn-primary" id="addItemBtn" type="button">＋ Add Item</button>
+      </div>
+      <div style="height:18px"></div>
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>Item</th><th>Price</th><th>Qty</th><th>Amount</th><th>Action</th></tr></thead><tbody id="billItemRows"><tr><td colspan="6" class="empty">No items added yet.</td></tr></tbody></table></div>
+      <div class="bill-summary"><div class="summary-row"><span>Items</span><strong id="itemCount">0</strong></div><div class="summary-row total"><span>Grand Total</span><strong id="billTotal">₹0.00</strong></div></div>
+      <div class="actions"><button class="btn btn-primary" id="saveBillBtn" type="button">✓ Save Bill</button><button class="btn btn-soft" id="clearBillBtn" type="button">Clear Items</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="print">
+    <div class="section-title"><div><h2>Print Bill</h2><p>Select a customer to view and print their saved invoices.</p></div></div>
+    <div class="panel print-controls">
+      <div class="form-grid">
+        <div class="field"><label for="printCustomer">Customer name</label><select id="printCustomer"><option value="">Choose customer</option></select></div>
+        <div class="field"><label for="printBillSelect">Saved bill</label><select id="printBillSelect" disabled><option value="">Select a customer first</option></select></div>
+      </div>
+      <div class="actions"><button class="btn btn-primary" id="showBillBtn" type="button">View Bill</button><button class="btn btn-soft" id="printBtn" type="button" disabled>⎙ Print / Save PDF</button></div>
+      <p class="panel-sub">Tip: In the print window, choose “Save as PDF” as the destination to create a PDF file.</p>
+    </div>
+    <div id="billPreview" class="bill-preview" hidden></div>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+const STORE_KEY = "greencart_shop_manager_v1";
+let data = loadData();
+let draftItems = [];
+let currentBill = null;
+const money = n => "₹" + Number(n || 0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const today = () => new Date().toISOString().slice(0,10);
+function loadData(){try{const x=JSON.parse(localStorage.getItem(STORE_KEY));return x&&Array.isArray(x.customers)&&Array.isArray(x.bills)?x:{customers:[],bills:[]}}catch{return {customers:[],bills:[]}}}
+function saveData(){localStorage.setItem(STORE_KEY,JSON.stringify(data));}
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2600);}
+const titles={home:"Welcome back 👋",dashboard:"Your Business at a Glance",customers:"Customer Management",addbill:"Create a New Bill",print:"Print Customer Bill"};
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));document.getElementById("pageTitle").textContent=titles[id];if(id==="dashboard")renderDashboard();if(id==="addbill")populateCustomerSelects();if(id==="print")populateCustomerSelects();window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.getElementById("todayDate").textContent=new Date().toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+document.getElementById("billDate").value=today();
+function setCustomerTab(tab){const add=tab==="add";document.getElementById("customerAdd").hidden=!add;document.getElementById("customerList").hidden=add;document.getElementById("addTab").classList.toggle("active",add);document.getElementById("listTab").classList.toggle("active",!add);if(!add)renderCustomers();}
+document.getElementById("customerForm").addEventListener("submit",e=>{e.preventDefault();const name=document.getElementById("custName").value.trim();const phone=document.getElementById("custPhone").value.trim();if(!name)return; if(data.customers.some(c=>c.name.toLowerCase()===name.toLowerCase())){toast("A customer with this name already exists.");return;}data.customers.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,phone,address:document.getElementById("custAddress").value.trim(),created:today()});saveData();e.target.reset();refresh();toast("Customer saved successfully!");});
+function renderCustomers(){const q=document.getElementById("customerSearch").value.toLowerCase();const list=data.customers.filter(c=>(c.name+" "+c.phone+" "+c.address).toLowerCase().includes(q));document.getElementById("customerCount").textContent=list.length+" customer(s)";document.getElementById("customerRows").innerHTML=list.length?list.map((c,i)=>`<tr><td>${i+1}</td><td><strong>${escapeHTML(c.name)}</strong></td><td>${escapeHTML(c.phone||"—")}</td><td>${escapeHTML(c.address||"—")}</td><td><button class="btn btn-danger btn-small" onclick="deleteCustomer('${c.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="5" class="empty">No customers found. Add your first customer.</td></tr>`;}
+document.getElementById("customerSearch").addEventListener("input",renderCustomers);
+function deleteCustomer(id){if(!confirm("Delete this customer? Their saved bills will remain in your records."))return;data.customers=data.customers.filter(c=>c.id!==id);saveData();refresh();renderCustomers();toast("Customer deleted.");}
+function populateCustomerSelects(){const options='<option value="">Choose customer</option>'+data.customers.map(c=>`<option value="${c.id}">${escapeHTML(c.name)}</option>`).join("");document.getElementById("billCustomer").innerHTML=options;document.getElementById("printCustomer").innerHTML=options;}
+function addDraftItem(){const name=document.getElementById("itemName").value.trim(),price=Number(document.getElementById("itemPrice").value),qty=Number(document.getElementById("itemQty").value);if(!name||!Number.isFinite(price)||price<=0||!Number.isInteger(qty)||qty<1){toast("Enter a name, valid price and quantity.");return;}draftItems.push({name,price,qty});document.getElementById("itemName").value="";document.getElementById("itemPrice").value="";document.getElementById("itemQty").value="1";renderDraft();document.getElementById("itemName").focus();}
+document.getElementById("addItemBtn").addEventListener("click",addDraftItem);
+["itemName","itemPrice","itemQty"].forEach(id=>document.getElementById(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addDraftItem();}}));
+function renderDraft(){const body=document.getElementById("billItemRows");body.innerHTML=draftItems.length?draftItems.map((it,i)=>`<tr><td>${i+1}</td><td>${escapeHTML(it.name)}</td><td>${money(it.price)}</td><td>${it.qty}</td><td class="amount">${money(it.price*it.qty)}</td><td><button class="btn btn-danger btn-small" onclick="removeDraft(${i})">Remove</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">No items added yet.</td></tr>`;document.getElementById("itemCount").textContent=draftItems.reduce((s,x)=>s+x.qty,0);document.getElementById("billTotal").textContent=money(draftItems.reduce((s,x)=>s+x.price*x.qty,0));}
+function removeDraft(i){draftItems.splice(i,1);renderDraft();}
+document.getElementById("clearBillBtn").addEventListener("click",()=>{draftItems=[];renderDraft();});
+document.getElementById("saveBillBtn").addEventListener("click",()=>{const customer=data.customers.find(c=>c.id===document.getElementById("billCustomer").value);if(!customer){toast("Please select a customer.");return;}if(!draftItems.length){toast("Add at least one item.");return;}const date=document.getElementById("billDate").value||today();const items=draftItems.map(x=>({...x}));const total=items.reduce((s,x)=>s+x.price*x.qty,0);const bill={id:"INV-"+Date.now().toString().slice(-8),customerId:customer.id,customerName:customer.name,date,items,total};data.bills.push(bill);saveData();draftItems=[];renderDraft();refresh();toast("Bill saved: "+bill.id);document.getElementById("printCustomer").value=customer.id;showView("print");populateBillOptions();document.getElementById("printBillSelect").value=bill.id;displayBill(bill.id);});
+function populateBillOptions(){const cid=document.getElementById("printCustomer").value;const bills=data.bills.filter(b=>b.customerId===cid).sort((a,b)=>b.date.localeCompare(a.date));const sel=document.getElementById("printBillSelect");sel.innerHTML=bills.length?bills.map(b=>`<option value="${b.id}">${b.id} · ${b.date} · ${money(b.total)}</option>`).join(""):'<option value="">No bills for this customer</option>';sel.disabled=!bills.length;document.getElementById("printBtn").disabled=true;document.getElementById("billPreview").hidden=true;currentBill=null;}
+document.getElementById("printCustomer").addEventListener("change",populateBillOptions);
+document.getElementById("showBillBtn").addEventListener("click",()=>{const id=document.getElementById("printBillSelect").value;if(!id){toast("Select a saved bill.");return;}displayBill(id);});
+function displayBill(id){const b=data.bills.find(x=>x.id===id);if(!b)return;currentBill=b;const c=data.customers.find(x=>x.id===b.customerId);document.getElementById("billPreview").hidden=false;document.getElementById("billPreview").innerHTML=`<div class="bill-brand"><div><h2>GreenCart Shop</h2><p>Customer Sales Invoice</p></div><div style="text-align:right"><strong>${escapeHTML(b.id)}</strong><p>Date: ${escapeHTML(b.date)}</p></div></div><div style="margin-bottom:20px"><strong>Bill To:</strong><p style="margin:5px 0">${escapeHTML(b.customerName)}</p><p class="muted" style="margin:3px 0;font-size:12px">${escapeHTML(c?.phone||"")}</p><p class="muted" style="margin:3px 0;font-size:12px">${escapeHTML(c?.address||"")}</p></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Item Description</th><th>Rate</th><th>Qty</th><th>Amount</th></tr></thead><tbody>${b.items.map((it,i)=>`<tr><td>${i+1}</td><td>${escapeHTML(it.name)}</td><td>${money(it.price)}</td><td>${it.qty}</td><td>${money(it.price*it.qty)}</td></tr>`).join("")}</tbody></table></div><div class="bill-total"><div class="summary-row"><span>Total items</span><strong>${b.items.reduce((s,x)=>s+x.qty,0)}</strong></div><div class="summary-row total"><span>Grand Total</span><strong>${money(b.total)}</strong></div></div><p style="text-align:center;margin:35px 0 0;color:#71847a;font-size:12px">Thank you for shopping with us!</p>`;document.getElementById("printBtn").disabled=false;}
+document.getElementById("printBtn").addEventListener("click",()=>{if(currentBill)window.print();});
+function renderDashboard(){const sum=data.bills.reduce((s,b)=>s+b.total,0),salesToday=data.bills.filter(b=>b.date===today()).reduce((s,b)=>s+b.total,0);document.getElementById("dashSales").textContent=money(salesToday);document.getElementById("allSales").textContent=money(sum);document.getElementById("dashBills").textContent=data.bills.length;const totals={};data.bills.forEach(b=>totals[b.customerId]=(totals[b.customerId]||0)+b.total);const top=Object.entries(totals).sort((a,b)=>b[1]-a[1]).slice(0,5);document.getElementById("topCustomers").innerHTML=top.length?`<div class="table-wrap"><table style="min-width:0"><thead><tr><th>Rank</th><th>Customer</th><th>Total purchase</th></tr></thead><tbody>${top.map(([id,total],i)=>{const c=data.customers.find(x=>x.id===id);return `<tr><td><span class="customer-rank">${i+1}</span></td><td>${escapeHTML(c?.name||"Deleted customer")}</td><td class="amount">${money(total)}</td></tr>`}).join("")}</tbody></table></div>`:'<div class="empty">Top customers will appear after you save bills.</div>';drawChart();}
+function drawChart(){const canvas=document.getElementById("salesChart");if(!canvas)return;const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=Math.max(300,rect.width)*dpr;canvas.height=235*dpr;const ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);const w=canvas.width/dpr,h=235,pad={l:42,r:12,t:15,b:35};const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));return d.toISOString().slice(0,10)});const vals=days.map(day=>data.bills.filter(b=>b.date===day).reduce((s,b)=>s+b.total,0));const max=Math.max(...vals,100),plotH=h-pad.t-pad.b,plotW=w-pad.l-pad.r;ctx.font="10px system-ui";ctx.strokeStyle="#e6f1e9";ctx.fillStyle="#71847a";ctx.lineWidth=1;for(let i=0;i<=4;i++){const y=pad.t+plotH*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText((max*(1-i/4)).toFixed(0),4,y+3);}const gap=plotW/7,bw=Math.min(27,gap*.55);vals.forEach((v,i)=>{const bh=v/max*(plotH-8),x=pad.l+gap*i+(gap-bw)/2,y=pad.t+plotH-bh;const grad=ctx.createLinearGradient(0,y,0,pad.t+plotH);grad.addColorStop(0,"#16a36a");grad.addColorStop(1,"#b9efd4");ctx.fillStyle=grad;ctx.beginPath();ctx.roundRect(x,y,bw,Math.max(2,bh),5);ctx.fill();ctx.fillStyle="#71847a";ctx.textAlign="center";ctx.fillText(new Date(days[i]+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"}),pad.l+gap*i+gap/2,h-12);});ctx.textAlign="left";}
+function refresh(){document.getElementById("homeCustomers").textContent=data.customers.length;document.getElementById("homeBills").textContent=data.bills.length;document.getElementById("homeSales").textContent=money(data.bills.filter(b=>b.date===today()).reduce((s,b)=>s+b.total,0));populateCustomerSelects();}
+refresh();
+window.addEventListener("resize",()=>{if(document.getElementById("dashboard").classList.contains("active"))drawChart();});
+</script>
+</body>
+</html>
